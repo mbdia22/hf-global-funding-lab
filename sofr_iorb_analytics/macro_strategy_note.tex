@@ -1,0 +1,136 @@
+\documentclass[10pt, letterpaper, twocolumn]{article}
+
+% Typography and Encoding
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx} % Times New Roman for body, standard Sans Serif
+% \usepackage{microtype} % Improved typography (Disabled for compatibility)
+
+% Layout and Geometry
+\usepackage[margin=0.75in, top=1in, bottom=1in, columnsep=0.25in]{geometry}
+
+% Graphics and Colors
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{firmblue}{RGB}{0, 51, 102}
+\definecolor{boxbg}{RGB}{235, 245, 255} % Light blue for takeaways
+
+% Headers and Footers
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\color{firmblue}Market Plumbing Research}
+\fancyhead[R]{\sffamily\bfseries\color{firmblue}November 29, 2025}
+\renewcommand{\headrulewidth}{1pt}
+\let\oldheadrule\headrule
+\renewcommand{\headrule}{\color{firmblue}\oldheadrule}
+
+% Section Formatting
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\sffamily\Large\bfseries\color{firmblue}}}
+\makeatother
+
+% Boxes - Fallback implementation using standard packages
+\newcommand{\keytakeaways}[1]{
+    \noindent
+    \setlength{\fboxrule}{1pt}
+    \setlength{\fboxsep}{10pt}
+    \fcolorbox{firmblue}{boxbg}{
+        \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+            {\centering\sffamily\bfseries\color{firmblue} KEY TAKEAWAYS \par}
+            \vspace{0.5em}
+            #1
+        \end{minipage}
+    }
+}
+
+% Captions
+\usepackage[font={small,it}, labelfont={bf,sf,color=firmblue}]{caption}
+
+% Title Metadata
+\title{\vspace{-2em}\sffamily\bfseries\huge\color{firmblue}The Vertical Wall: How the "L-Curve" Predicted the November Liquidity Shock}
+\author{}
+\date{}
+
+\begin{document}
+
+% Custom Title Block spanning two columns
+\twocolumn[
+    % Title
+    {\centering
+        {\sffamily\bfseries\huge\color{firmblue} The Vertical Wall: How the "L-Curve" Predicted the November Liquidity Shock \par}
+        \vspace{0.5em}
+        {\Large\sffamily\color{black} November 2025 wasn't a "Black Swan." It was a mechanical certainty visible in the plumbing. \par}
+        \vspace{1em}
+        {\large\sffamily\bfseries Author: Mbagnick Dial \par}
+    }
+    \vspace{1em}
+    
+    % Key Takeaways Box
+    \keytakeaways{
+        \begin{itemize} \itemsep0em
+            \item \textbf{The Predictable Shock:} The crash was a mechanical certainty visible in the TGA/RRP crossover.
+            \item \textbf{The Signal:} The SOFR-IORB spread blew out 35bps before the equity sell-off.
+            \item \textbf{The Leverage:} The Basis Trade "Kill Switch" triggered a \$500B mechanical unwind.
+        \end{itemize}
+    }
+    \vspace{2em}
+]
+
+\section*{Section 1: The Disconnect}
+November 2025 was supposed to be easy. Seasonality models predicted a 1.01\% gain, and the headlines were screaming "Soft Landing." But while the equity market was celebrating, the money market was screaming. On the trading desk, the warning lights were flashing red. We witnessed a phenomenon that macro-tourists missed: the financial system slammed into the vertical wall of the Reserve Demand Curve. The resulting volatility wasn't driven by "AI bubbles" or tech insider selling. It was a mechanical seizure in the pipes that move the world's cash.
+
+\section*{Section 2: The Structural Cycle}
+To understand November 2025, we must look at history. This is not a random event; it is the return of structural scarcity. As shown in Figure 1, the spread behavior today is a mirror image of the September 2019 Repo Crisis.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\linewidth]{twin_peaks_spread.png}
+    \caption{The Twin Peaks of Stress. Comparing the 2019 Repo Crisis to the November 2025 Shock. Scarcity is cyclical.}
+    \label{fig:twin_peaks}
+\end{figure}
+
+\section*{Section 3: The Mechanic (The Bathtub)}
+Why did the system break now? The financial system is a bathtub with two drains.
+
+\begin{itemize}
+    \item \textbf{The TGA Vacuum:} The Treasury General Account refilled to \$1.0 Trillion (Red Line in Figure 2).
+    \item \textbf{The Empty Buffer:} The Reverse Repo (RRP) facility, which cushioned us in 2023, is gone (Green Area). Once the TGA drain exceeded the RRP buffer, the shock hit Bank Reserves directly.
+\end{itemize}
+
+\begin{figure}[t!]
+    \centering
+    \includegraphics[width=\linewidth]{liquidity_bathtub.png}
+    \caption{The Liquidity Squeeze. Note how the TGA (Red Line) rises exactly as the RRP Buffer (Green) vanishes, exposing Reserves.}
+    \label{fig:bathtub}
+\end{figure}
+
+\section*{Section 4: The Hidden Leverage (The Basis Trade)}
+This is where the story moves from "Plumbing" to "Crash." Why did stocks fall? Hedge funds had accumulated over \$800 Billion in net short Treasury positions (The Basis Trade). This trade relies on Positive Carry (Treasury Yield > Repo Cost).
+
+As shown in Figure 3, on October 31st, the SOFR spike caused funding costs (Red) to exceed yields (Green). The trade became instantly unprofitable. This triggered a massive deleveraging event. Funds didn't just sell bonds; they liquidated liquid tech stocks to meet margin calls.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\linewidth]{basis_trade.png}
+    \caption{The Kill Switch. The moment Repo Costs (Red) crossed Treasury Yields (Green), the Basis Trade became mathematically insolvent.}
+    \label{fig:basis_trade}
+\end{figure}
+
+\section*{Section 5: The Volatility Vortex}
+The selling triggered a mechanical feedback loop. Volatility Control funds (which target $\sim$12\% vol) were forced to de-lever as realized volatility spiked.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\linewidth]{vol_vortex.png}
+    \caption{The Liquidity-Volatility Vortex. As the Spread (Red) spikes, Systematic Equity Exposure (Blue) collapses mechanically.}
+    \label{fig:vol_vortex}
+\end{figure}
+
+\section*{Conclusion}
+The lesson of November 2025 is that you cannot trade equities without watching the plumbing. The "L-Curve" proves that liquidity stress is not linear—it is exponential. The Trader's Takeaway: Watch the dashboard. As long as SOFR trades flat against IORB, the bull market has a green light. But if you see the "Basis Trade Inversion," the reservoir is hitting the danger zone. That is your signal to exit.
+
+\end{document}

@@ -1,0 +1,176 @@
+\documentclass[10pt, letterpaper, twocolumn]{article}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+% \usepackage[most]{tcolorbox} % Missing locally
+% \usepackage{titlesec} % Missing locally
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{graphicx}
+% \usepackage{abstract} 
+\usepackage{xcolor}
+
+% --- Typography (Fallback) ---
+% User requested "No Computer Modern". 
+% Trying 'times' package for body text (standard PostScript Times).
+\usepackage{times} 
+% Headers: Default Sans Serif (Computer Modern Sans) as Helvet is missing.
+% \usepackage{helvet} 
+
+% --- Colors (Corporate Palette) ---
+\definecolor{navyblue}{RGB}{0, 51, 102}      
+\definecolor{accentblue}{RGB}{240, 245, 250} 
+\definecolor{lineblue}{RGB}{0, 51, 102}
+
+% --- Layout & Geometry ---
+\geometry{
+    letterpaper,
+    left=0.8in,
+    right=0.8in,
+    top=0.8in,
+    bottom=0.8in,
+}
+
+% --- Header & Footer ---
+\pagestyle{fancy}
+\fancyhf{} 
+\fancyhead[L]{\sffamily\bfseries\small The Vertical Wall: Liquidity Shock Analysis}
+\fancyhead[R]{\sffamily\small November 2025}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt} 
+% Manual color for headrule
+\renewcommand{\headrule}{\hbox to\headwidth{\color{navyblue}\leaders\hrule height \headrulewidth\hfill}}
+
+% --- Manual Section Styling (Fallback for titlesec) ---
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\Large\bfseries\sffamily\color{navyblue}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3.25ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\large\bfseries\sffamily\color{navyblue}}}
+\makeatother
+
+% --- Hyperlinks ---
+\hypersetup{
+    colorlinks=true,
+    linkcolor=navyblue,
+    filecolor=navyblue,      
+    urlcolor=navyblue,
+    citecolor=navyblue,
+}
+
+% --- Title Block ---
+\title{\vspace{-1cm}\textbf{\Huge\sffamily\color{navyblue} The Vertical Wall: How the "L-Curve" Predicted the November Liquidity Shock} \\ \vspace{0.5em} \large \textit{\sffamily\color{black} November 2025 wasn't a "Black Swan." It was a mechanical certainty visible in the plumbing.}}
+\author{\Large\sffamily Mbagnick Dial}
+\date{\large\sffamily November 2025}
+
+% --- Fallback for tcolorbox ---
+\newcommand{\keytakeaways}[1]{
+    \noindent\fcolorbox{lineblue}{accentblue}{
+        \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+            \textbf{\sffamily KEY TAKEAWAYS}\par\smallskip
+            #1
+        \end{minipage}
+    }
+}
+
+\begin{document}
+
+\twocolumn[
+  \begin{@twocolumnfalse}
+    \maketitle
+    \begin{abstract}
+      \noindent \itshape November 2025 was supposed to be easy. Seasonality models predicted a 1.01\% gain, and the headlines were screaming "Soft Landing." But while the equity market was celebrating, the money market was screaming. On the trading desk, the warning lights were flashing red. We witnessed a phenomenon that macro-tourists missed: the financial system slammed into the vertical wall of the Reserve Demand Curve.
+    \end{abstract}
+    \vspace{0.5cm}
+    
+    % --- Special Feature: Key Takeaways Box (Fallback) ---
+    \keytakeaways{
+    \begin{itemize}
+        \item \textbf{The Predictable Shock:} The crash was a mechanical certainty visible in the TGA/RRP crossover.
+        \item \textbf{The Signal:} The SOFR-IORB spread blew out 35bps \textit{before} the equity sell-off.
+        \item \textbf{The Mechanism:} The "L-Curve" model proves that liquidity stress is exponential, not linear.
+    \end{itemize}
+    }
+    \vspace{1cm}
+  \end{@twocolumnfalse}
+]
+
+% --- Content ---
+
+\section{The Disconnect}
+On the trading desk, the warning lights were flashing red. We witnessed a phenomenon that macro-tourists missed: the financial system slammed into the vertical wall of the Reserve Demand Curve. The resulting volatility wasn't driven by "AI bubbles" or tech insider selling. It was a mechanical seizure in the pipes that move the world's cash.
+
+\section{The Model: The "L-Curve" Theory}
+To understand what happened in November, you have to understand the shape of liquidity. My empirical study of the last decade shows that the relationship between "Cash in the System" (Reserves) and "Stress" (Spreads) is non-linear. It forms an "L-Curve":
+
+\begin{itemize}
+    \item \textbf{The Flat Zone (Abundance):} When reserves are high, banks are indifferent to extra liquidity. Spreads are flat.
+    \item \textbf{The Vertical Zone (Scarcity):} Once reserves drop below a critical threshold (roughly \$2.2T), the demand curve goes vertical.
+\end{itemize}
+
+For years, we lived in the flat zone. In November 2025, we fell off the edge.
+
+% --- Figure 1: Bottom of Page 1 ---
+\begin{figure}[b!]
+    \centering
+    \includegraphics[width=\linewidth]{reserve_demand_curve.png}
+    \caption{\textbf{The Reserve Demand Curve.} Empirical data showing the non-linear relationship between Liquidity (Reserves) and Price (Spreads).}
+    \label{fig:l-curve}
+\end{figure}
+
+\section{The Evidence: The Dashboard}
+% --- Figure 2: Top of Page 2 (Spanning) ---
+\begin{figure*}[t!]
+    \centering
+    \includegraphics[width=\textwidth]{liquidity_shock_dashboard.png}
+    \caption{\textbf{The Four Horsemen of Liquidity.} This dashboard tracks the mechanical sequence of the crash: The Tide, The Drain, The Signal, and The Panic. \textit{Source: Conks Plumbing Analytics / FRED Data.}}
+    \label{fig:dashboard}
+\end{figure*}
+
+Below is the dashboard we built to track the crash in real-time. It visualizes exactly how the plumbing broke.
+
+\subsection{The Setup: The "Crossover Event"}
+The root cause is visible in the top-right panel of Figure \ref{fig:dashboard}. The financial system is a bathtub, and it has two main drains.
+
+\begin{itemize}
+    \item \textbf{The Drain (Red Line):} The Treasury General Account (TGA) refilled rapidly, sucking nearly \$1 Trillion out of the banking system.
+    \item \textbf{The Missing Buffer (Blue Area):} In 2022, the Reverse Repo Facility (RRP) acted as a cushion. In 2025, that cushion was gone.
+\end{itemize}
+
+\textbf{The Crossover:} The moment the TGA (Drain) exceeded the RRP (Buffer), the shock hit bank reserves directly.
+
+\subsection{The Signal: The Broken Arbitrage}
+Price is the ultimate truth-teller of scarcity. The most dangerous signal in finance isn't the VIX; it's the spread between SOFR (Market Rate) and IORB (Fed Floor).
+
+\textbf{The Rule:} In a healthy market, banks arbitrage this spread, keeping SOFR below or near IORB.
+
+\textbf{The Break:} As the bottom-left panel shows, that arbitrage broke in October. SOFR spiked 35 basis points above IORB (the red shaded area).
+
+\textbf{The Meaning:} Banks were so terrified of running out of cash that they paid a massive premium to hoard it, ignoring the Fed's floor. This was the widest spread since the 2019 crisis.
+
+\subsection{The Panic: The Margin Call}
+If you needed proof that the private market had failed, it was in the Federal Reserve’s emergency valve: the Standing Repo Facility (SRF). Banks do not use the SRF unless they have no other choice. Yet, on November 1st, the facility was tapped for over \$50 Billion (the red spike in the bottom-right panel). This wasn't "technical friction." This was a run on liquidity.
+
+\section{The Transmission: Why Stocks Crashed}
+Why did a plumbing issue tank "High Beta" tech stocks? The transmission mechanism is leverage. Hedge funds and CTAs borrow in the repo market to fund leveraged bets on volatile assets (AI, Crypto).
+
+\begin{itemize}
+    \item \textbf{Funding Shock:} SOFR spikes 35bps.
+    \item \textbf{Margin Squeeze:} The cost of carrying leverage explodes.
+    \item \textbf{Forced Selling:} Traders don't sell what they want to sell; they sell what is liquid. High-beta winners are sold first to raise cash.
+\end{itemize}
+
+This explains why the sell-off felt "mechanical." It was a forced liquidation driven by the liability side of the balance sheet, not the asset side.
+
+\section{Conclusion}
+The lesson of November 2025 is that you cannot trade equities without watching the plumbing. The "L-Curve" proves that liquidity stress is not linear—it is exponential. We won't see a gradual rise in rates that gives us time to prepare. We will see a flat line, a flat line, and then a vertical wall.
+
+\textbf{The Trader's Takeaway:} Watch the dashboard. As long as SOFR trades flat against IORB, the bull market has a green light. But if you see the "Crossover Event" in the TGA/RRP and the spread widens, the reservoir is hitting the danger zone. That is your signal to exit.
+
+\end{document}
